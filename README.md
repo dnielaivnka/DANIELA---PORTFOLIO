@@ -25,7 +25,7 @@ assets/
   js/main.js            rendering, filters, project pages, image viewer
   css/style.css         styles
   profile/ achievements/ certificates/
-  damai/ bless-v69/ jejak-baca/ ternax/ techaton/ aero-co/
+  damai/ bless/ jejak-baca/ ternax/ techaton/ aero-co/
 ```
 
 ## Run locally
