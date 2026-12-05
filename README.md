@@ -8,6 +8,7 @@ Personal portfolio website: data analytics, business analysis, UI/UX, engineerin
 
 | Project | Area | Type |
 |---|---|---|
+| Fleet Operations Intelligence | Data, Business | Power BI report: Power Query, star schema, DAX ([repo](https://github.com/dnielaivnka/fleet-operations-intelligence)) |
 | DaMai Customer Segmentation | Data, AI/ML | K-Means segmentation and Streamlit app |
 | BLESS Industrial Hub | Business, Engineering | Node.js + SQLite business web app prototype |
 | JEJAK BACA | UI/UX, Research | Mobile reading app design in Figma |
@@ -25,7 +26,7 @@ assets/
   js/main.js            rendering, filters, project pages, image viewer
   css/style.css         styles
   profile/ achievements/ certificates/
-  damai/ bless/ jejak-baca/ ternax/ techaton/ aero-co/
+  fleet-ops/ damai/ bless/ jejak-baca/ ternax/ techaton/ aero-co/
 ```
 
 ## Run locally
