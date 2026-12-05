@@ -1,4 +1,4 @@
-/* Daniela's personal portfolio — calm, light, responsive visual system */
+/* Portfolio styles */
 :root{--bg:#F7F9FA;--white:#fff;--soft:#F1F4F6;--border:#DCE3E7;--ink:#334957;--text:#465C69;--muted:#647584;--accent:#8196A3;--accent-light:#E7EDF0;--line:#C9D3D9;--sage:#E5EFEC;--sage-text:#4B7168;--radius:18px;--display:Georgia,'Times New Roman',serif;--body:Inter,'Segoe UI',Arial,sans-serif;--shadow:0 15px 35px rgba(50,73,87,.045)}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
@@ -240,7 +240,7 @@ dialog{color:var(--text)}
 @media(max-width:380px){.shell{width:calc(100% - 28px)}.hero h1{font-size:40px}.phone-frame{width:252px}.phone-scroller,.phone-screen{height:425px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
-/* User-approved minor adjustments: hide monogram, remove portrait ornaments, fit photo. */
+/* Header and portrait */
 .header-inner {justify-content:flex-end;}
 .portrait-wrap {padding:0;max-width:388px;}
 .portrait-wrap::before, .portrait-wrap::after {display:none !important;}
@@ -248,12 +248,7 @@ dialog{color:var(--text)}
 .portrait-frame img {display:block;width:100%;height:auto;object-fit:contain;}
 .portrait-note {display:none !important;}
 
-
-/* ================================================================
-   PORTFOLIO PALETTE REVISION | 25 November 2026
-   COLOR ONLY: muted gray canvas, clean white surfaces, near-black
-   typography, restrained navy accents. All contents and layout stay.
-   ================================================================ */
+/* Color palette: gray canvas, white surfaces, near-black text, navy accents */
 :root {
   --bg: #EDF0F3;
   --white: #FFFFFF;
@@ -324,7 +319,7 @@ body { color: var(--text); background: var(--bg); }
 .status-note {background:#FFF;color:#405A7A;border-color:#D9E1EA}
 .cert-preview {background:#F1F3F6}
 .cert-preview.missing {color:#7E8B9F}
-/* White project detail surfaces against the gray main page */
+/* Project detail and image dialogs */
 .project-dialog {background:#FFF;color:var(--text)}
 .project-dialog::backdrop {background:rgba(24,33,46,.58)}
 .dialog-top {background:rgba(255,255,255,.97)}
