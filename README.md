@@ -9,6 +9,7 @@ Personal portfolio website: data analytics, business analysis, UI/UX, engineerin
 | Project | Area | Type |
 |---|---|---|
 | Fleet Operations Intelligence | Data, Business | Power BI report: Power Query, star schema, DAX ([repo](https://github.com/dnielaivnka/fleet-operations-intelligence)) |
+| Line-Following Fire-Fighting Robot | Engineering, IoT | ESP32-S2 robot with PID control, MQTT and web dashboard ([repo](https://github.com/dnielaivnka/line-following-fire-fighting-robot)) |
 | DaMai Customer Segmentation | Data, AI/ML | K-Means segmentation and Streamlit app |
 | BLESS Industrial Hub | Business, Engineering | Node.js + SQLite business web app prototype |
 | JEJAK BACA | UI/UX, Research | Mobile reading app design in Figma |
@@ -28,11 +29,3 @@ assets/
   profile/ achievements/ certificates/
   fleet-ops/ damai/ bless/ jejak-baca/ ternax/ techaton/ aero-co/
 ```
-
-## Run locally
-
-```
-python -m http.server 8000
-```
-
-Then open http://localhost:8000.
