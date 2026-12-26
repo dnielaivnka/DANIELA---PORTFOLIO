@@ -169,7 +169,7 @@
     const top = `<div class="d-bar"><div class="shell d-bar-inner"><a class="text-link back" href="#projects">← Back to projects</a><button type="button" class="close" data-detail-close aria-label="Close case study">×</button></div></div>
       <div class="shell d-page"><header class="d-head"><p class="meta"><span>${esc(p.badge)}</span><span>${esc(p.year)}</span></p><h2 id="detail-title">${esc(p.title)}</h2><p class="lede">${esc(p.summary)}</p></header>
       <dl class="d-stats"><div><dt>My role</dt><dd>${esc(p.role)}</dd></div><div><dt>Timeline</dt><dd>${esc(p.year)}</dd></div><div><dt>Status</dt><dd>${esc(p.status)}</dd></div></dl>`;
-    const body = [block('Overview', p.problem), block('My contribution', p.process), block('Results and evidence', p.outcome), table(p), block('Scope and limitations', p.limits)].join('');
+    const body = [block('Overview', p.problem), block('My contribution', p.process), block('Results and evidence', p.outcome), table(p)].join('');
     if (p.phone) return top + `<div class="d-phone-grid"><div>${body}${side(p)}</div>${phoneHTML(p)}</div><h3 class="d-gallery-head">Design process</h3>${galleryHTML(p.extra || [], p.slug, 'extra')}</div>`;
     const c = p.gallery[p.cover];
     return top + `<div class="d-hero">${c && !c.hold ? img(c.src, c.alt || c.cap, 'eager') : hold(c)}</div><div class="d-grid"><div>${body}</div>${side(p)}</div><h3 class="d-gallery-head">${p.slug === 'yolo-review' ? 'Research materials' : 'Gallery'}</h3>${galleryHTML(p.gallery, p.slug)}</div>`;
