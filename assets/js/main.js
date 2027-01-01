@@ -13,10 +13,11 @@
   const head = (label, t, desc = '') => `<header class="section-head"><p class="label">${esc(label)}</p><h2>${esc(t)}</h2>${desc ? `<p class="lede">${esc(desc)}</p>` : ''}</header>`;
   const ext = (label, url, cls = '') => `<a class="button ${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}${arrow}</a>`;
   const chips = arr => `<ul class="chips">${arr.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
-  const readout = arr => arr && arr.length ? `<ul class="readout">${arr.map(k => `<li>${esc(k)}</li>`).join('')}</ul>` : '';
+  const stats = (arr, cls) => `<dl class="stats ${cls}">${arr.map(([v, l]) => `<div><dt>${esc(l)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
   const shortTitle = p => p.short || p.title;
-  const coverOf = p => p.gallery[p.cover] && !p.gallery[p.cover].hold ? p.gallery[p.cover] : null;
-  const works = D.projects.filter(p => p.slug !== 'yolo-review');
+  const coverOf = p => p.gallery[p.cover] || null;
+  const textCover = p => `<span class="cover-text"><strong>${esc(p.coverText[0])}</strong><span>${esc(p.coverText[1])}</span></span>`;
+  const works = D.projects;
 
   // Hero
   const pr = D.profile, ed = D.education;
@@ -46,54 +47,27 @@
     </div>
     <div class="skills">${D.skills.map(s => `<article class="skill"><h3>${esc(s.g)}</h3>${chips(s.items)}<p class="muted small">${esc(s.where)}</p></article>`).join('')}</div>`;
 
-  // Projects: two featured case studies, then a filterable list
-  const featured = works.filter(p => p.feature);
-  const rest = works.filter(p => !p.feature);
+  // Projects: one uniform card for every project, in the order of site-data.js
   let filter = 'All';
-  const feat = p => { const c = coverOf(p); return `<article class="feature">
-      <a class="feature-media" href="#project-${esc(p.slug)}" tabindex="-1" aria-hidden="true">${c ? img(c.src, c.alt || c.cap) : ''}</a>
-      <div class="feature-body">
-        <p class="meta"><span>${esc(p.badge)}</span><span>${esc(p.year)}</span></p>
-        <h3><a href="#project-${esc(p.slug)}">${esc(shortTitle(p))}</a></h3>
-        <p>${esc(p.summary)}</p>
-        ${readout(p.keys)}
-        <a class="text-link" href="#project-${esc(p.slug)}">Read case study${arrow}</a>
-      </div></article>`; };
   const card = p => { const c = coverOf(p); return `<li><article class="card">
-      <a class="card-media ${p.phone ? 'is-phone' : ''}" href="#project-${esc(p.slug)}" tabindex="-1" aria-hidden="true">${c ? img(c.src, c.alt || c.cap) : ''}</a>
+      <a class="card-media ${p.phone ? 'is-phone' : ''}" href="#project-${esc(p.slug)}" tabindex="-1" aria-hidden="true">${c ? img(c.src, c.alt || c.cap) : textCover(p)}</a>
       <div class="card-body">
         <p class="meta"><span>${esc(p.badge)}</span><span>${esc(p.year)}</span></p>
         <h3><a href="#project-${esc(p.slug)}">${esc(shortTitle(p))}</a></h3>
         <p>${esc(p.summary)}</p>
-        ${readout(p.keys)}
+        ${stats(p.stats.slice(0, 3), 'card-stats')}
       </div></article></li>`; };
-  const filters = D.filters.filter(f => f === 'All' || rest.some(p => p.cats.includes(f)));
-  $('#projects-content').innerHTML = `${head('Projects', 'Selected work', 'Each project opens a case study with my role, the process, results and what the project does not claim.')}
-    <div class="features">${featured.map(feat).join('')}</div>
-    <div class="more-head"><h3>More projects</h3><div class="filters" role="group" aria-label="Filter projects">${filters.map(f => `<button type="button" data-filter="${esc(f)}" aria-pressed="${f === filter}">${esc(f)}</button>`).join('')}</div></div>
+  const filters = D.filters.filter(f => f === 'All' || works.some(p => p.cats.includes(f)));
+  $('#projects-content').innerHTML = `${head('Projects', 'Selected work', 'Open a project to see my role, each step of the work and the results.')}
+    <div class="filters" role="group" aria-label="Filter projects">${filters.map(f => `<button type="button" data-filter="${esc(f)}" aria-pressed="${f === filter}">${esc(f)}</button>`).join('')}</div>
     <ul class="cards" id="project-grid"></ul>`;
   function renderProjects() {
-    const list = rest.filter(p => filter === 'All' || p.cats.includes(filter));
+    const list = works.filter(p => filter === 'All' || p.cats.includes(filter));
     $('#project-grid').innerHTML = list.map(card).join('');
     $$('[data-filter]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.filter === filter)));
   }
   $('.filters').addEventListener('click', ev => { const b = ev.target.closest('[data-filter]'); if (!b) return; filter = b.dataset.filter; renderProjects(); });
   renderProjects();
-
-  // Research
-  const r = bySlug('yolo-review');
-  $('#research-content').innerHTML = `${head('Research', 'Academic writing')}
-    <article class="research">
-      <div>
-        <p class="meta"><span>${esc(r.role.replace(/\.$/, ''))}</span><span>${esc(r.year)}</span></p>
-        <h3>${esc(r.title)}</h3>
-      </div>
-      <div>
-        <p>${esc(r.summary)}</p>
-        <p class="muted">The manuscript was returned for format corrections and is being revised for resubmission. It has not been accepted or published.</p>
-        <a class="text-link" href="#project-yolo-review">Research overview${arrow}</a>
-      </div>
-    </article>`;
 
   // Recognition: awards and certifications
   const creds = [...D.creds.linked.map(c => ({ ...c, kind: 'link' })), ...D.creds.filed.map(c => ({ ...c, kind: 'file' }))];
@@ -133,7 +107,7 @@
     const nav2 = gallery.length > 1 ? `<div class="viewer-nav"><button type="button" data-prev>Previous</button><span>${gi + 1} / ${gallery.length}</span><button type="button" data-next>Next</button></div>` : '';
     viewer.innerHTML = `<div class="viewer-bar"><p>${esc(c.cap)}</p><button type="button" class="close" data-viewer-close aria-label="Close image">×</button></div><div class="viewer-img">${img(c.src, c.alt || c.cap, 'eager')}</div>${nav2}`;
   }
-  function openGallery(items, index = 0) { gallery = items.filter(x => x && !x.hold && x.src); if (!gallery.length) return; gi = Math.max(0, Math.min(index, gallery.length - 1)); drawViewer(); if (!viewer.open) viewer.showModal(); }
+  function openGallery(items, index = 0) { gallery = items.filter(x => x && x.src); if (!gallery.length) return; gi = Math.max(0, Math.min(index, gallery.length - 1)); drawViewer(); if (!viewer.open) viewer.showModal(); }
   const step = d => { gi = (gi + d + gallery.length) % gallery.length; drawViewer(); };
   viewer.addEventListener('click', ev => {
     if (ev.target.closest('[data-viewer-close]') || ev.target === viewer) { viewer.close(); return; }
@@ -143,11 +117,11 @@
   viewer.addEventListener('keydown', ev => { if (gallery.length > 1 && (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight')) step(ev.key === 'ArrowRight' ? 1 : -1); });
 
   // Case study
-  const block = (h, items) => Array.isArray(items) && items.length ? `<section class="d-block"><h3>${esc(h)}</h3><ul>${items.map(s => `<li>${esc(s)}</li>`).join('')}</ul></section>` : items ? `<section class="d-block"><h3>${esc(h)}</h3><p>${esc(items)}</p></section>` : '';
-  const hold = item => `<div class="hold"><p>${esc(item && item.cap || 'Research figure')}</p><p class="muted small">${esc(item && item.note || 'Shared after publication')}</p></div>`;
+  const block = (h, text) => `<section class="d-block"><h3>${esc(h)}</h3><p>${esc(text)}</p></section>`;
+  const points = (h, items) => `<section class="d-block"><h3>${esc(h)}</h3><ul class="points">${items.map(([t, s]) => `<li><strong>${esc(t)}</strong><p>${esc(s)}</p></li>`).join('')}</ul></section>`;
   const table = p => p.table ? `<section class="d-block"><h3>Segment breakdown</h3><p class="muted small">${esc(p.table.cap)}</p><div class="table-wrap"><table><thead><tr>${p.table.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${p.table.rows.map(row => `<tr>${row.map((v, i) => i ? `<td>${esc(v)}</td>` : `<th scope="row">${esc(v)}</th>`).join('')}</tr>`).join('')}</tbody></table></div></section>` : '';
-  const side = p => `<aside class="d-side"><h3>Tools and methods</h3>${chips(p.tools)}<h3>Links</h3>${p.links.length ? `<div class="d-links">${p.links.map(l => ext(l.label, l.url)).join('')}</div>` : '<p class="muted small">No public link for this project</p>'}</aside>`;
-  const galleryHTML = (a, slug, set = 'gallery') => `<ul class="d-gallery">${a.map((it, i) => `<li>${it.hold ? hold(it) : `<button class="d-thumb" type="button" data-project-gallery="${esc(slug)}" data-set="${set}" data-index="${i}" aria-label="Enlarge: ${esc(it.cap)}">${img(it.src, it.alt || it.cap)}</button>`}<p class="caption">${esc(it.cap)}</p></li>`).join('')}</ul>`;
+  const side = p => `<aside class="d-side"><h3>Tools and methods</h3>${chips(p.tools)}${p.links.length ? `<h3>Links</h3><div class="d-links">${p.links.map(l => ext(l.label, l.url)).join('')}</div>` : ''}</aside>`;
+  const galleryHTML = (a, slug, set = 'gallery') => `<ul class="d-gallery">${a.map((it, i) => `<li><button class="d-thumb" type="button" data-project-gallery="${esc(slug)}" data-set="${set}" data-index="${i}" aria-label="Enlarge: ${esc(it.cap)}">${img(it.src, it.alt || it.cap)}</button><p class="caption">${esc(it.cap)}</p></li>`).join('')}</ul>`;
   const phoneHTML = p => `<div class="phone-col"><div class="phone"><div id="phone-scroller" class="phone-scroller" tabindex="0" role="region" aria-label="Scrollable mobile screens">${p.gallery.map((g, i) => `<figure class="phone-screen">${img(g.src, g.alt || g.cap, i === 0 ? 'eager' : 'lazy')}</figure>`).join('')}</div></div>
     <div class="phone-controls"><button type="button" data-phone-prev aria-label="Previous screen">↑</button><span id="phone-current" aria-live="polite">1 / ${p.gallery.length}</span><button type="button" data-phone-next aria-label="Next screen">↓</button></div>
     <p class="caption" id="phone-caption">${esc(p.gallery[0].cap)}</p>
@@ -168,11 +142,12 @@
   function caseStudy(p) {
     const top = `<div class="d-bar"><div class="shell d-bar-inner"><a class="text-link back" href="#projects">← Back to projects</a><button type="button" class="close" data-detail-close aria-label="Close case study">×</button></div></div>
       <div class="shell d-page"><header class="d-head"><p class="meta"><span>${esc(p.badge)}</span><span>${esc(p.year)}</span></p><h2 id="detail-title">${esc(p.title)}</h2><p class="lede">${esc(p.summary)}</p></header>
-      <dl class="d-stats"><div><dt>My role</dt><dd>${esc(p.role)}</dd></div><div><dt>Timeline</dt><dd>${esc(p.year)}</dd></div><div><dt>Status</dt><dd>${esc(p.status)}</dd></div></dl>`;
-    const body = [block('Overview', p.problem), block('My contribution', p.process), block('Results and evidence', p.outcome), table(p)].join('');
-    if (p.phone) return top + `<div class="d-phone-grid"><div>${body}${side(p)}</div>${phoneHTML(p)}</div><h3 class="d-gallery-head">Design process</h3>${galleryHTML(p.extra || [], p.slug, 'extra')}</div>`;
-    const c = p.gallery[p.cover];
-    return top + `<div class="d-hero">${c && !c.hold ? img(c.src, c.alt || c.cap, 'eager') : hold(c)}</div><div class="d-grid"><div>${body}</div>${side(p)}</div><h3 class="d-gallery-head">${p.slug === 'yolo-review' ? 'Research materials' : 'Gallery'}</h3>${galleryHTML(p.gallery, p.slug)}</div>`;
+      <dl class="d-stats"><div><dt>My role</dt><dd>${esc(p.role)}</dd></div><div><dt>Timeline</dt><dd>${esc(p.year)}</dd></div><div><dt>Status</dt><dd>${esc(p.status)}</dd></div></dl>
+      ${stats(p.stats, 'key-stats')}`;
+    const body = [block('Overview', p.overview), points('What I did', p.process), points('Results', p.outcome), table(p)].join('');
+    if (p.phone) return top + `<div class="d-phone-grid"><div>${body}${side(p)}</div>${phoneHTML(p)}</div><h3 class="d-gallery-head">Gallery</h3>${galleryHTML(p.extra || [], p.slug, 'extra')}</div>`;
+    const c = coverOf(p);
+    return top + `${c ? `<div class="d-hero">${img(c.src, c.alt || c.cap, 'eager')}</div>` : ''}<div class="d-grid"><div>${body}</div>${side(p)}</div>${p.gallery.length ? `<h3 class="d-gallery-head">Gallery</h3>${galleryHTML(p.gallery, p.slug)}` : ''}</div>`;
   }
   let current = null;
   function showProject(p) { current = p; detail.innerHTML = caseStudy(p); detail.scrollTop = 0; if (!detail.open) detail.showModal(); document.body.classList.add('is-dialog-open'); if (p.phone) initPhone(p); }
@@ -182,11 +157,11 @@
     else if (detail.open) { detail.close(); }
   }
   window.addEventListener('hashchange', syncHash);
-  detail.addEventListener('click', ev => { if (ev.target.closest('[data-detail-close]') || ev.target === detail) { location.hash = current && current.slug === 'yolo-review' ? 'research' : 'projects'; syncHash(); } });
+  detail.addEventListener('click', ev => { if (ev.target.closest('[data-detail-close]') || ev.target === detail) { location.hash = 'projects'; syncHash(); } });
   detail.addEventListener('close', () => { document.body.classList.remove('is-dialog-open'); if (location.hash.startsWith('#project-')) history.replaceState(null, '', '#projects'); current = null; });
   document.addEventListener('click', ev => {
     const b = ev.target.closest('[data-project-gallery]');
-    if (b) { const p = bySlug(b.dataset.projectGallery); if (!p) return; const shots = p[b.dataset.set] || p.gallery; const vis = shots.filter(x => !x.hold); openGallery(vis, vis.indexOf(shots[Number(b.dataset.index)])); return; }
+    if (b) { const p = bySlug(b.dataset.projectGallery); if (!p) return; openGallery(p[b.dataset.set] || p.gallery, Number(b.dataset.index)); return; }
     const c = ev.target.closest('[data-image]'); if (c) openGallery([{ src: c.dataset.image, cap: c.dataset.caption, alt: c.dataset.caption }], 0);
   });
   syncHash();
