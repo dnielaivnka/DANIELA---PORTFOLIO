@@ -8,16 +8,16 @@ Personal portfolio website: data analytics, business analysis, UI/UX, engineerin
 
 | Project | Area | Type |
 |---|---|---|
-| Fleet Operations Intelligence | Data, Business | Power BI report: Power Query, star schema, DAX ([repo](https://github.com/dnielaivnka/fleet-operations-intelligence)) |
-| Smart Grain Dryer | Data, AI/ML, IoT | Drying-time prediction for an ESP32-S3 grain dryer, Best Project 2026 ([repo](https://github.com/dnielaivnka/smart-grain-dryer)) |
-| Line-Following Fire-Fighting Robot | Engineering, IoT | ESP32-S2 robot with PID control, MQTT and web dashboard ([repo](https://github.com/dnielaivnka/line-following-fire-fighting-robot)) |
-| DaMai Customer Segmentation | Data, AI/ML | K-Means segmentation and Streamlit app |
-| BLESS Industrial Hub | Business, Engineering | Node.js + SQLite business web app prototype |
-| JEJAK BACA | UI/UX, Research | Mobile reading app design in Figma |
-| TernaX Livestock Management | UI/UX | Team-built JavaFX + MySQL desktop app |
+| Fleet Operations Intelligence | Data, Business | Power BI report: 2,580 shipments, 41 DAX measures, 12 KPIs reconciled ([repo](https://github.com/dnielaivnka/fleet-operations-intelligence)) |
+| Smart Grain Dryer | Data, AI/ML, IoT | Drying-time prediction with a 3.98-minute mean absolute error, Best Project 2026 ([repo](https://github.com/dnielaivnka/smart-grain-dryer)) |
+| Line-Following Fire-Fighting Robot | Engineering, AI/ML | ESP32-S2 robot with PID control and MQTT, 2nd in cohort ([repo](https://github.com/dnielaivnka/line-following-fire-fighting-robot)) |
+| DaMai Customer Segmentation | Data, AI/ML, Business | 10,000 customers, 4 K-Means segments, Streamlit app ([repo](https://github.com/dnielaivnka/damai-customer-segmentation)) |
+| BLESS Industrial Hub | Business, Engineering | Node.js and SQLite web app prototype with 10 key screens |
+| YOLO Systematic Review | AI/ML, Research | 30 studies reviewed, first author, manuscript under review |
+| JEJAK BACA | UI/UX | Mobile reading app in Figma, SUS score 92.8 |
 | Techaton Wearable IoT | Engineering | Wearable prototype, 2nd place Techaton 2025 |
-| AERO-CO Smart Air Purifier | Engineering | Concept and proposal |
-| YOLO Systematic Review | AI/ML, Research | First-author manuscript in revision |
+| TernaX Livestock Management | UI/UX | 15 screens for 5 user roles |
+| AERO-CO Smart Air Purifier | Engineering | Concept and proposal with 3 air-cleaning stages |
 
 ## Structure
 
