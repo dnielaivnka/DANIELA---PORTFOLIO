@@ -14,7 +14,7 @@ profile:{name:"Daniela Ivanka Maydina Siringoringo",
  github:"https://github.com/dnielaivnka",
  linkedin:"https://www.linkedin.com/in/daniela-ivanka-maydina-b59177225/"},
 about:["I study Mechatronics and Artificial Intelligence at Universitas Pendidikan Indonesia, Purwakarta. Most of my work sits where hardware meets data: tuning PID control on a robot, moving sensor readings over MQTT, then cleaning that data and testing models on it.","Outside the lab I have built business analysis and interface work, from Power BI reporting and customer segmentation to a full-stack ordering prototype and mobile app design. I like projects where the result can be measured."],
-education:{school:"Universitas Pendidikan Indonesia",program:"Mechatronics and Artificial Intelligence · Undergraduate",campus:"Purwakarta Campus, West Java, Indonesia",gpa:"3.87 / 4.00",grad:"2028"},
+education:{school:"Universitas Pendidikan Indonesia",program:"Mechatronics and Artificial Intelligence · Undergraduate",campus:"Purwakarta Campus, West Java, Indonesia",gpa:"3.88 / 4.00",grad:"2028"},
 skills:[
  {g:"Embedded and control",items:["ESP32 / Arduino","C/C++","PID control","MQTT","Sensor integration","PLC ladder logic (coursework)"],where:"Fire-fighting robot, Smart Grain Dryer, Techaton and coursework."},
  {g:"Data and machine learning",items:["Python","pandas","NumPy","scikit-learn","SQL","Power BI (Power Query, DAX)","Excel"],where:"Smart Grain Dryer, Fleet Operations Intelligence and DaMai."},
